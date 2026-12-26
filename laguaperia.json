@@ -1,0 +1,119 @@
+{
+  "negocio": "La Guapería de Pestañas y Cejas",
+  "moneda": "MXN",
+  "especialistas": [
+    {
+      "nombre": "Yare Cas",
+      "telefono": "+527621178815"
+    }
+  ],
+  "redes": {
+    "instagram": "https://www.instagram.com/la_guaperia25/",
+    "facebook": "https://www.facebook.com/profile.php?id=100064081662338"
+  },
+  "tema": {
+    "primario": "#FFC6E1",
+    "texto": "#211A1E",
+    "acento": "#963D64",
+    "suave": "#FFF0F7",
+    "tarjeta": "#FFFFFF",
+    "fondo": "#FFFAFC"
+  },
+  "anticipos": {
+    "disponibles": true,
+    "montoMXN": null
+  },
+  "avisos": {
+    "canales": [
+      "whatsapp",
+      "push"
+    ],
+    "destinatarios": [
+      "clienta",
+      "especialista"
+    ],
+    "minutosAntes": [
+      1440,
+      60
+    ]
+  },
+  "servicios": [
+    {
+      "nombre": "Clásicas",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/clasicas.jpeg"
+    },
+    {
+      "nombre": "Volumen Hawaiano",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/volumen-hawaiano.jpg"
+    },
+    {
+      "nombre": "Híbridas",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/hibridas.jpeg"
+    },
+    {
+      "nombre": "Volumen Griego",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/volumen-griego.jpeg"
+    },
+    {
+      "nombre": "Aura",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/aura.jpeg"
+    },
+    {
+      "nombre": "Buchi Pestañas",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/buchi.jpeg"
+    },
+    {
+      "nombre": "Wispy",
+      "precioMXN": 500.0,
+      "duracionMin": null,
+      "categoria": "Pestañas",
+      "foto": "img/wispy.jpeg"
+    },
+    {
+      "nombre": "Ceja HD",
+      "precioMXN": 150.0,
+      "duracionMin": null,
+      "categoria": "Cejas",
+      "foto": "img/laminado.jpeg"
+    },
+    {
+      "nombre": "Depilación patilla",
+      "precioMXN": 80.0,
+      "duracionMin": null,
+      "categoria": "Depilación",
+      "foto": "img/depilado.jpeg"
+    },
+    {
+      "nombre": "Depilación cuello",
+      "precioMXN": 100.0,
+      "duracionMin": null,
+      "categoria": "Depilación",
+      "foto": "img/depilado-cuello.jpeg"
+    },
+    {
+      "nombre": "Depilación ceja",
+      "precioMXN": 100.0,
+      "duracionMin": null,
+      "categoria": "Depilación",
+      "foto": "img/depilado-ceja.jpeg"
+    }
+  ]
+}

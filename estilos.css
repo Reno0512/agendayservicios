@@ -1,0 +1,119 @@
+/* Elegance: los colores se actualizan desde laguaperia.json */
+:root {
+  --texto: #211a1e;
+  --fondo: #fffafc;
+  --suave: #fff0f7;
+  --primario: #ffc6e1;
+  --acento: #963d64;
+  --tarjeta: white;
+  --titulo: "Playfair Display", Georgia, serif;
+  --sombra: 0 6px 25px color-mix(in srgb, var(--texto) 7%, transparent);
+}
+* { box-sizing: border-box }
+body {
+  width: min(92%, 1060px);
+  margin: auto;
+  padding-bottom: 140px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 14px Poppins, Arial, sans-serif;
+}
+a { text-decoration: none; color: inherit }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+header, #contacto, .boton, .titulo, nav { display: flex; align-items: center }
+header { gap: 10px; padding: 14px 0; font: 500 clamp(19px,3vw,28px) var(--titulo) }
+small { display: block; font: 600 10px Poppins, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase }
+#contacto { margin-left: auto; gap: 6px; padding: 10px 16px; background: var(--suave); color: var(--acento); border-radius: 30px; font: 500 13px Poppins, Arial, sans-serif }
+
+/* Portada con foto y transición suave hacia el texto */
+.portada {
+  padding: 5% 6%;
+  border-radius: 28px;
+  background: linear-gradient(95deg, var(--suave) 27%, transparent 77%),
+              url(img/wispy.jpeg) right center / 76% auto no-repeat, var(--suave);
+}
+.portada small, em, #cantidad { color: var(--acento) }
+h1, h2, strong { font: 500 28px var(--titulo); margin: 0 }
+h1 { font-size: clamp(36px,7vw,78px); line-height: 1.04; margin: 16px 0 26px; letter-spacing: -.04em }
+.boton { width: fit-content; gap: 18px; background: var(--texto); color: var(--tarjeta); padding: 12px 22px; border-radius: 40px }
+.boton span { font: 22px/1 Arial }
+
+/* Filtros con fotografías circulares */
+#servicios { padding-top: 32px }
+#filtros { display: flex; gap: 4%; margin: 20px 0 30px }
+button { padding: 0; background: none; border: none; cursor: pointer; font: inherit; color: inherit }
+#filtros button img {
+  display: block; margin: 0 auto 7px; width: clamp(54px,17vw,88px);
+  aspect-ratio: 1; object-fit: cover; border-radius: 50%; padding: 3px;
+  border: 2px solid transparent;
+}
+#filtros button[aria-pressed=true] { color: var(--acento); font-weight: 600 }
+#filtros button[aria-pressed=true] img { border-color: currentColor }
+#filtros button:hover img { background: var(--primario) }
+
+/* Tarjetas del catálogo */
+.titulo { justify-content: space-between; margin-bottom: 18px }
+#cantidad { font-size: 12px }
+#lista { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
+#lista button { overflow: hidden; background: var(--tarjeta); box-shadow: var(--sombra); border-radius: 20px; padding-bottom: 18px }
+#lista img { display: block; width: 100%; aspect-ratio: 1.45; object-fit: cover }
+strong { display: block; font-size: 22px; margin: 14px 5% 6px }
+#lista span { display: block; margin: 0 5%; font-size: 13px; color: var(--acento) }
+
+/* Barra flotante con la acción de agendar al centro */
+nav {
+  position: fixed; inset: auto 0 calc(14px + env(safe-area-inset-bottom));
+  margin: auto; width: min(92%, 420px); border-radius: 40px;
+  background: var(--tarjeta); box-shadow: 0 4px 32px #32162524;
+}
+nav a { flex: 1; display: grid; justify-items: center; gap: 4px; font-size: 12px; padding: 10px 0 }
+nav [aria-current=location] { color: var(--acento); font-weight: 600 }
+#cita svg { margin-top: -25px; width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: var(--texto); color: var(--primario); box-shadow: 0 0 0 5px var(--tarjeta) }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  #lista button, .boton { transition: transform .2s }
+  #lista button:hover, .boton:hover { transform: translateY(-3px) }
+}
+@media (max-width: 700px) {
+  header { gap: 4px }
+  header img { width: 54px }
+  small { font-size: 9px; letter-spacing: .08em }
+  #contacto { padding: 9px; font-size: 11px; gap: 3px }
+  .portada { padding: 30px 5%; background-size: cover, cover; border-radius: 21px }
+  .boton { padding: 11px 16px; font-size: 13px; gap: 8px }
+  h2 { font-size: 22px }
+  #filtros { justify-content: space-between; gap: 2px; font-size: 12px }
+  #lista { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+  #lista img { aspect-ratio: 1.1 }
+  strong { font-size: 17px }
+  #lista span { font-size: 11px }
+}
+/* Reservar el espacio mientras se descargan las fotografías */
+#lista img { background: linear-gradient(110deg, var(--suave), var(--fondo), var(--suave)) }
+
+/* Selección y resumen antes de abrir WhatsApp */
+[hidden] { display: none !important }
+#lista button { text-align: left; align-self: start; scroll-margin-bottom: 190px }
+#lista button[aria-pressed=true] { outline: 2px solid var(--acento); background: var(--suave) }
+#revisar {
+  position: fixed;
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  left: 0; right: 0; margin: auto;
+  background: var(--acento);
+  box-shadow: var(--sombra);
+}
+body:has(#revisar:not([hidden])) { padding-bottom: calc(190px + env(safe-area-inset-bottom)) }
+dialog {
+  width: min(92%, 420px);
+  max-height: 85dvh;
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+dialog::backdrop { background: color-mix(in srgb, var(--texto) 45%, transparent) }
+dialog ul { padding: 0 }
+dialog li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--primario) }
+dialog button { min-height: 44px; color: var(--acento) }
+dialog form, #consultar { margin: 8px auto 0; text-align: center }
