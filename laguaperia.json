@@ -1,5 +1,39 @@
 {
   "negocio": "La Guapería de Pestañas y Cejas",
+  "agenda": {
+    "zona": "America/Mexico_City",
+    "intervaloMin": 30,
+    "descansoMin": 15,
+    "diasAnticipacion": 30,
+    "semana": {
+      "lunes": [
+        "09:00",
+        "19:30"
+      ],
+      "martes": [
+        "09:00",
+        "19:30"
+      ],
+      "miércoles": [
+        "09:00",
+        "19:30"
+      ],
+      "jueves": [
+        "09:00",
+        "19:30"
+      ],
+      "viernes": [
+        "09:00",
+        "19:30"
+      ],
+      "sábado": [
+        "09:00",
+        "16:30"
+      ],
+      "domingo": null
+    },
+    "excepciones": {}
+  },
   "moneda": "MXN",
   "especialistas": [
     {
@@ -37,10 +71,17 @@
       60
     ]
   },
+  "eleccionEnCita": {
+    "duracionInternaMin": 90,
+    "categoria": "Pestañas",
+    "nombre": "Pestañas (elegir la técnica con la especialista al llegar)",
+    "pregunta": "¿No sabes qué pestañas elegir?",
+    "descripcion": "Yare te ayudará a elegir la técnica en tu cita, antes de la aplicación."
+  },
   "servicios": [
     {
       "nombre": "Clásicas",
-      "precioMXN": 500.0,
+      "precioMXN": 450.0,
       "duracionMin": null,
       "categoria": "Pestañas",
       "foto": "img/clasicas.jpeg"
@@ -115,5 +156,6 @@
       "categoria": "Depilación",
       "foto": "img/depilado-ceja.jpeg"
     }
-  ]
+  ],
+  "slug": "yare"
 }

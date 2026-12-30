@@ -1,0 +1,7 @@
+AddType application/manifest+json .webmanifest
+RewriteEngine On
+RewriteRule ^panel(?:/.*)?$ panel.php [QSA,L]
+
+<Files "laguaperia.json">
+  Require all denied
+</Files>

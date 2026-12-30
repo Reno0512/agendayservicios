@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "La Guapería Pestañas y Cejas",
+  "short_name": "La Guapería",
+  "description": "Elige tus servicios y solicita una cita en La Guapería.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFAFC",
+  "theme_color": "#FFC6E1",
+  "icons": [
+    {"src":"iconos/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"iconos/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"iconos/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

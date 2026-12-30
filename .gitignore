@@ -1,0 +1,16 @@
+.DS_Store
+/vendor/
+/.env
+/bootstrap/cache/*.php
+/storage/
+PLAN.md
+# Archivos locales y temporales de Laravel bajo backend
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+/backend/vendor/
+/backend/bootstrap/cache/*.php
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/storage/framework/cache/data/*
+/backend/storage/logs/*

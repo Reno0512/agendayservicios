@@ -1,4 +1,4 @@
-/* Elegance: los colores se actualizan desde laguaperia.json */
+/* Elegance: los colores se actualizan desde la API */
 :root {
   --texto: #211a1e;
   --fondo: #fffafc;
@@ -40,7 +40,7 @@ h1 { font-size: clamp(36px,7vw,78px); line-height: 1.04; margin: 16px 0 26px; le
 
 /* Filtros con fotografías circulares */
 #servicios { padding-top: 32px }
-#filtros { display: flex; gap: 4%; margin: 20px 0 30px }
+#filtros { display: flex; flex-wrap: wrap; gap: 14px 4%; margin: 20px 0 30px }
 button { padding: 0; background: none; border: none; cursor: pointer; font: inherit; color: inherit }
 #filtros button img {
   display: block; margin: 0 auto 7px; width: clamp(54px,17vw,88px);
@@ -117,3 +117,85 @@ dialog ul { padding: 0 }
 dialog li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--primario) }
 dialog button { min-height: 44px; color: var(--acento) }
 dialog form, #consultar { margin: 8px auto 0; text-align: center }
+
+/* Precios y tiempos de los servicios */
+.nota { font-size: 13px; margin: 0 0 20px }
+#lista .detalle, .detalle {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--texto);
+  margin-block: 5px 10px;
+}
+#elegidos li { padding-top: 8px }
+.totales { padding: 15px; background: var(--suave); border-radius: 16px }
+.totales div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px }
+.totales div + div { margin-top: 8px }
+.totales b { color: var(--acento) }
+
+/* Calendario de preferencias */
+#calendario { margin-top: 22px; border-top: 1px solid var(--primario) }
+.mes { display: flex; align-items: center; justify-content: space-between; text-transform: capitalize }
+.mes button { font-size: 26px; width: 42px }
+.semana, #dias, #horas { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; gap: 3px }
+.semana { font-size: 12px; padding-block: 10px; color: var(--acento) }
+#calendario button { border-radius: 13px; min-height: 38px }
+#calendario button:disabled { color: var(--texto); opacity: .32; cursor: default }
+#calendario button:enabled:not([aria-pressed=true]):hover, #horas button { background: var(--suave) }
+#calendario button[aria-pressed=true] { background: var(--acento); color: var(--tarjeta) }
+#horas { grid-template-columns: repeat(4,1fr); gap: 6px; font-size: 13px }
+#preferencia { font-weight: 500 }
+#aviso-fecha { font-size: 13px; line-height: 1.55 }
+
+/* Solicitud en cuatro pasos */
+.cabecera-pasos, .acciones { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+#cerrar { width: 44px; font-size: 26px }
+#avance { color: var(--acento) }
+progress { display: block; width: 100%; height: 7px; accent-color: var(--acento); margin-bottom: 16px }
+#titulo-resumen { outline: none }
+.acciones { margin-top: 18px }
+#continuar { padding-inline: 14px }
+#datos { text-align: left }
+#datos label { display: block; margin: 18px 0 6px; font-weight: 500 }
+#datos input {
+  width: 100%; background: var(--fondo); color: var(--texto);
+  padding: 12px; font-size: 16px; border: 1px solid var(--acento); border-radius: 12px;
+}
+#revision { margin-top: 18px; padding: 16px; border-radius: 14px; background: var(--suave); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.8 }
+.paso p { font-size: 13px; line-height: 1.55 }
+
+/* Alternativa para quien prefiere decidir la técnica durante su visita */
+#asesoria {
+  background: var(--suave);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+#asesoria h3 { margin: 0; font: 500 21px var(--titulo) }
+#asesoria p { margin: 6px 0 14px; line-height: 1.55 }
+#elegir-en-cita {
+  border-radius: 24px;
+  border: 1px solid var(--acento);
+  padding: 11px 18px;
+  color: var(--acento);
+}
+#elegir-en-cita[aria-pressed=true] { background: var(--acento); color: var(--tarjeta) }
+
+/* Instalación desde el navegador */
+#instalar {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  color: var(--acento); background: var(--suave); font-weight: 600;
+  width: 100%; min-height: 46px; margin-bottom: 15px; border-radius: 18px;
+}
+#instalar:hover { background: var(--primario) }
+#ayuda-instalar { text-align: center; line-height: 1.6 }
+#ayuda-instalar button { margin: auto }
+@media (display-mode: standalone) { #instalar { display: none } }
+
+/* Comprobante de registro */
+#registrar { margin: 15px auto }
+#registrar:disabled { opacity: .6; cursor: wait }
+#folio { display: block; color: var(--acento); font-size: 20px; letter-spacing: .04em }
+#comprobante { text-align: center }
+#detalle-cita { padding: 14px; background: var(--suave); border-radius: 14px }
+#error-envio { color: var(--acento) }

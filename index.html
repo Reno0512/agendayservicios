@@ -3,9 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFC6E1">
+  <meta name="apple-mobile-web-app-title" content="La Guapería">
+  <link rel="icon" type="image/png" sizes="64x64" href="iconos/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="instalar.js" defer></script>
+  <link rel="canonical" href="https://yare.laguaperia.com/">
   <title>La Guapería · Pestañas y cejas</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;family=Poppins:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="estilos.css">
+  <script src="calendario.js" defer></script>
   <script src="inicio.js" defer></script>
 </head>
 <body id="inicio">
@@ -14,6 +22,16 @@
     <div>La Guapería<small>PESTAÑAS Y CEJAS</small></div>
     <a id="contacto"><svg viewBox="0 0 24 24"><path d="M4 17a9.5 9.5 0 1 1 4 3l-5 1zM8 8q1 6 8 8"/></svg>WhatsApp</a>
   </header>
+  <button id="instalar" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    Instalar La Guapería
+  </button>
+  <dialog id="ayuda-instalar" aria-labelledby="titulo-instalar">
+    <img src="iconos/icon-192.png" width="86" alt="">
+    <h2 id="titulo-instalar">Instalar La Guapería</h2>
+    <p></p>
+    <form method="dialog"><button class="boton">Entendido</button></form>
+  </dialog>
   <main>
     <section class="portada">
       <div>
@@ -25,18 +43,75 @@
     <section id="servicios">
       <h2>Explora por categoría</h2>
       <div id="filtros" role="group" aria-label="Categorías"></div>
+      <aside id="asesoria" hidden>
+        <h3></h3>
+        <p></p>
+        <button id="elegir-en-cita" aria-pressed="false">Elegir en mi cita</button>
+      </aside>
       <div class="titulo"><h2 id="seleccion">Servicios</h2><span id="cantidad"></span></div>
+      <p class="nota">Precios estimados en MXN. Confirma los importes y tiempos con tu especialista.</p>
       <div id="lista" aria-live="polite">Cargando servicios…</div>
     </section>
   </main>
   <!-- La selección se conserva al cambiar de categoría. -->
   <button id="revisar" class="boton" aria-live="polite" hidden></button>
   <dialog id="resumen" aria-labelledby="titulo-resumen">
-    <h2 id="titulo-resumen">Tu selección</h2>
+    <div class="cabecera-pasos">
+      <small id="avance"></small>
+      <button id="cerrar" aria-label="Cerrar y volver al catálogo">×</button>
+    </div>
+    <progress max="4" value="1" aria-label="Progreso de la solicitud"></progress>
+    <h2 id="titulo-resumen" tabindex="-1">Tu selección</h2>
+    <section class="paso">
     <ul id="elegidos"></ul>
-    <p>Consulta horarios y precios con Yare por WhatsApp. Tu cita quedará pendiente de confirmación.</p>
-    <a class="boton" id="consultar">Pedir horarios por WhatsApp ↗</a>
-    <form method="dialog"><button>Volver al catálogo</button></form>
+    <div class="totales" aria-live="polite">
+      <div>Total estimado <b id="importe"></b></div>
+      <div>Duración <b id="tiempo"></b></div>
+    </div>
+    </section>
+    <section class="paso" hidden>
+    <div id="calendario" aria-label="Fecha y hora preferidas">
+      <h3>¿Cuándo te gustaría venir?</h3>
+      <div class="mes">
+        <button id="anterior" aria-label="Mes anterior">‹</button>
+        <b id="mes" aria-live="polite"></b>
+        <button id="siguiente" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="semana" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+      <div id="dias"></div>
+      <p id="preferencia" aria-live="polite"></p>
+      <div id="horas" aria-label="Hora preferida"></div>
+      <button id="borrar-fecha" hidden>Quitar fecha y hora</button>
+    </div>
+    <p id="aviso-fecha">Horarios orientativos del negocio. Puedes consultar sin fecha. Yare confirmará la duración y la disponibilidad por WhatsApp.</p>
+    </section>
+    <form class="paso" id="datos" hidden>
+      <label for="nombre">¿Cómo te llamas?</label>
+      <input id="nombre" autocomplete="given-name" maxlength="60" required pattern=".*\S.*" placeholder="Tu nombre">
+      <label for="telefono">Celular de contacto (opcional)</label>
+      <input id="telefono" type="tel" autocomplete="tel" maxlength="24" placeholder="10 dígitos o +52 y 10 dígitos">
+      <p>Si no dejas teléfono, escribe a Yare por WhatsApp con tu folio para que pueda responderte.</p>
+      <button type="submit" hidden>Revisar solicitud</button>
+    </form>
+    <section class="paso" hidden>
+      <div id="revision"></div>
+      <p>Al registrar tu solicitud, La Guapería guardará estos datos para gestionar tu cita. Si falta fecha, hora o duración, el horario quedará pendiente de asignar.</p>
+      <button id="registrar" class="boton">Registrar solicitud</button>
+      <p id="error-envio" role="alert"></p>
+    </section>
+    <div class="acciones">
+      <button id="volver">Catálogo</button>
+      <button class="boton" id="continuar">Continuar →</button>
+    </div>
+  </dialog>
+  <dialog id="comprobante" aria-labelledby="resultado">
+    <h2 id="resultado"></h2>
+    <p>Guarda tu folio <b id="folio"></b></p>
+    <p id="estado-cita"></p>
+    <p id="detalle-cita"></p>
+    <p>Envía tu folio por WhatsApp para confirmar los detalles con Yare.</p>
+    <a class="boton" id="consultar" target="_blank" rel="noopener noreferrer">Escribir a Yare ↗</a>
+    <form method="dialog"><button>Listo</button></form>
   </dialog>
   <!-- Accesos disponibles en la primera versión -->
   <nav aria-label="Principal">
